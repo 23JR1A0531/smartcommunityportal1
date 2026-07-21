@@ -4,7 +4,7 @@ A responsive static website hosted on AWS EC2 using the Apache HTTP Server.
 
 ## 📸 Project Preview
 
-![Smart Community Portal](images/SmartCommunityPortal.png)
+![Smart Community Portal](SmartCommunityPortal.png)
 
 ## Features
 - Complaint Registration Form
