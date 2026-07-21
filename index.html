@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Community Portal</title>
+    <style>
+        /* --- DYNAMIC COLOR PALETTE & VARIABLES --- */
+        :root {
+            /* Vibrant, colorful mesh background */
+            --bg-gradient: linear-gradient(135deg, #ff4e50 0%, #f9d423 35%, #6a11cb 70%, #2575fc 100%);
+            
+            /* Glassmorphism panels (increased opacity to blend beautifully with the colorful background) */
+            --panel-bg: rgba(20, 20, 35, 0.65);
+            --panel-border: rgba(255, 255, 255, 0.15);
+            
+            --text-main: #ffffff;
+            --text-muted: #e2e8f0;
+            
+            /* Accent Colors */
+            --accent-primary: #38bdf8;
+            --accent-secondary: #f472b6;
+            
+            /* Badges */
+            --bg-pending: rgba(251, 191, 36, 0.25);
+            --text-pending: #fde047;
+            --bg-resolved: rgba(52, 211, 153, 0.25);
+            --text-resolved: #4ade80;
+        }
+
+        /* --- RESET & BASIC DECORATION --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 300% 300%;
+            animation: flowBackground 15s ease infinite;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Dynamic background movement */
+        @keyframes flowBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- HEADERS --- */
+        header {
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: -0.03em;
+        }
+
+        header p {
+            color: #ffffff;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            opacity: 0.9;
+        }
+
+        /* --- FLEXIBLE RESPONSIVE GRID LAYOUT --- */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                grid-template-columns: 1fr 1.3fr;
+            }
+        }
+
+        /* --- FROSTED GLASS PANELS --- */
+        .panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--panel-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel h2 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            border-left: 4px solid var(--accent-secondary);
+            padding-left: 12px;
+            color: #ffffff;
+        }
+
+        /* --- CONTROLS & FORMS --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+            background: rgba(0, 0, 0, 0.4.5);
+        }
+
+        select option {
+            background: #1e1b4b;
+            color: #fff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* High-Contrast Interactive Button */
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #0f172a;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0, 242, 254, 0.6);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* --- LIVE DYNAMIC COMPLAINT CARDS --- */
+        .complaint-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .complaint-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .complaint-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .complaint-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .complaint-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .complaint-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #fff;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .badge-pending { background-color: var(--bg-pending); color: var(--text-pending); }
+        .badge-resolved { background-color: var(--bg-resolved); color: var(--text-resolved); }
+
+        .complaint-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            opacity: 0.9;
+        }
+
+        .complaint-desc {
+            font-size: 0.98rem;
+            color: #f8fafc;
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 40px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Smart Community Portal</h1>
+        <p>Report issues, track community updates, and work together to build a vibrant local environment.</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Left Column: Submission Panel -->
+        <section class="panel">
+            <h2>File a New Complaint</h2>
+            <form id="complaintForm">
+                <div class="form-group">
+                    <label for="complaintTitle">Issue Title</label>
+                    <input type="text" id="complaintTitle" placeholder="e.g., Water leakage, Street light broken" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="Roads & Traffic">Roads & Traffic</option>
+                        <option value="Sanitation & Waste">Sanitation & Waste</option>
+                        <option value="Electricity & Lighting">Electricity & Lighting</option>
+                        <option value="Water Supply">Water Supply</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="locality">Locality / Area</label>
+                    <input type="text" id="locality" placeholder="e.g., Sector 4, Parkside Road" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Detailed Description</label>
+                    <textarea id="description" placeholder="Provide extra details or landmarks..." required></textarea>
+                </div>
+
+                <button type="submit">Submit Complaint</button>
+            </form>
+        </section>
+
+        <!-- Right Column: Active Feed Panel -->
+        <section class="panel">
+            <h2>Recent Community Issues</h2>
+            <div class="complaint-list" id="complaintFeed">
+                <p class="empty-state">No complaints filed yet. Be the first to report!</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('complaintForm');
+        const feed = document.getElementById('complaintFeed');
+
+        let complaints = JSON.parse(localStorage.getItem('communityComplaints')) || [];
+
+        function renderComplaints() {
+            if (complaints.length === 0) {
+                feed.innerHTML = '<p class="empty-state">No complaints filed yet. Be the first to report!</p>';
+                return;
+            }
+
+            feed.innerHTML = '';
+            const sortedComplaints = [...complaints].reverse();
+
+            sortedComplaints.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'complaint-card';
+                
+                card.innerHTML = `
+                    <div class="complaint-header">
+                        <span class="complaint-title">${escapeHTML(item.title)}</span>
+                        <span class="badge ${item.status === 'Resolved' ? 'badge-resolved' : 'badge-pending'}">${item.status}</span>
+                    </div>
+                    <div class="complaint-meta">
+                        <span>📍 ${escapeHTML(item.locality)}</span>
+                        <span>📂 ${escapeHTML(item.category)}</span>
+                        <span>📅 ${item.date}</span>
+                    </div>
+                    <p class="complaint-desc">${escapeHTML(item.description)}</p>
+                `;
+                feed.appendChild(card);
+            });
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const newComplaint = {
+                id: Date.now(),
+                title: document.getElementById('complaintTitle').value.trim(),
+                category: document.getElementById('category').value,
+                locality: document.getElementById('locality').value.trim(),
+                description: document.getElementById('description').value.trim(),
+                status: 'Under Review',
+                date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+            };
+
+            complaints.push(newComplaint);
+            localStorage.setItem('communityComplaints', JSON.stringify(complaints));
+
+            renderComplaints();
+            form.reset();
+        });
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        renderComplaints();
+    </script>
+</body>
+</html>
